@@ -8,42 +8,40 @@ import org.junit.Assert;
 
 
 import static Actions.Action.*;
-import static Util.DataKeys.PASSWORD;
-import static Util.ScenarioContext.saveData;
+import static Util.HighlightElement.highlightElement;
 import static Util.WaitUntil.waitUntil;
-import static stepDefinition.AbstractStepDef.driver;
-import static stepDefinition.AbstractStepDef.loginPageUrl;
 
+//face leatura dintre asii scrisi in  Gherkin(Loghin fuctionality.feature)  si codul de automatizare java
 public class LoginFunctionality extends AbstractStepDef {
 
     @Given("user insert username")
-    public void insertUsername() throws InterruptedException {]
+    public void insertUsername() throws InterruptedException {
         navigate(loginPageUrl, driver);
-        waitUntil(4);
+        waitUntil(6);
         sendKey(loginPage.getUsernameField(),"Admin");
 
     }
 
     @And("user insert password")
-    public void insertPassword() throws InterruptedException {
+    public void insertPassword() {
         sendKey(loginPage.getPasswordField(), "admin123");
+    }
+
+    @When("user clicks  on loghin button")
+    public void cliksOnLoghinButton() {
         isDisplayed(loginPage.getLoginLogo());
-        waitUntil(5);
-        saveData(PASSWORD, "admin123");
-    }
-
-    @When("user clicks  on Login button")
-    public void insertLoghinButton(){
-        click(loginPage.getSubmitButton(),3);
+        click(loginPage.getSubmitButton(), 3);
 
     }
 
-    @Then("user is redirected to homepage")
-    public void redirectedToHomepage());
+    @Then("user is redirect to homepage")
+    public void redirectToHomepage(){;
      waitUntil( 3);
-     highlightElement(homePage.getLogOutButton());
+     highlightElement(homePage.getDashboardSign());
+     highlightElement(homePage.getLogoHomePage());
      waitUntil(3);
-     Assert.assertEquals();
+     Assert.assertEquals( "Dashboard", homePage.getDashboardSign().getText());
+     Assert.assertTrue(homePage.getLogoHomePage().isDisplayed());
     }
 
     @And("user clicks on Logout button")
